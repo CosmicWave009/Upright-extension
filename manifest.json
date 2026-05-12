@@ -1,0 +1,79 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "name": "Upright Draft Autofill",
+  "version": "2.0.3",
+  "description": "Autofills Upright product form using draft product data from external API.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://app.uprightlabs.com/*",
+    "https://tm-gen2-sbx-api-tenant-gwctx-app.azurewebsites.net/"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Upright Autofill"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.dgrsys.com/*",
+        "https://store-pilot.dgrsys.com/*",
+        "https://store-test.dgrsys.com/*",
+        "http://localhost:5000/*",
+        "https://retail.gwctx.org/*",
+        "https://gen1.dgrsys.net/*",
+        "https://tm-gen2-sbx-portal-tenant-gwctx.azurewebsites.net/*",
+        "https://tm-gen2-sbx-portal-tenant-ggw.dgrsys.com/*",
+        "https://tm-gen2-sbx-portal-tenant-gwspa.dgrsys.com/*",
+        "https://gwctx.app.dgrsys.com/*",
+        "https://ggw.app.dgrsys.com/*",
+        "https://tm-gen2-sbx-api-tenant-gwctx-app.azurewebsites.net/",
+        "https://gwspa.app.dgrsys.com/*",
+        "<all_urls>"
+      ],
+      "js": ["portal-content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://app.uprightlabs.com/*",
+        "file:///*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["portal-inject.js"],
+      "matches": [
+        "https://app.dgrsys.com/*",
+        "https://store-pilot.dgrsys.com/*",
+        "https://store-test.dgrsys.com/*",
+        "http://localhost:5000/*",
+        "https://retail.gwctx.org/*",
+        "https://gen1.dgrsys.net/*",
+        "https://tm-gen2-sbx-portal-tenant-gwctx.azurewebsites.net/*",
+        "https://tm-gen2-sbx-portal-tenant-ggw.dgrsys.com/*",
+        "https://tm-gen2-sbx-portal-tenant-gwspa.dgrsys.com/*",
+        "https://gwctx.app.dgrsys.com/*",
+        "https://ggw.app.dgrsys.com/*",
+        "https://gwspa.app.dgrsys.com/*",
+        "https://tm-test-core-api-01.azurewebsites.net/*",
+        "https://tm-tenant-gwctx-api-app.azurewebsites.net/*",
+        "https://tm-gen2-sbx-api-tenant-gwspa-app.azurewebsites.net/*"
+      ]
+    },
+    {
+      "resources": ["mapping.json","categories.json"],
+      "matches": [
+        "https://app.uprightlabs.com/*",
+        "file:///*"
+      ]
+    }
+  ]
+}

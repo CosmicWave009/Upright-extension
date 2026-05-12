@@ -1,0 +1,104 @@
+{
+  "fieldMap": [
+    {
+      "labels": ["Size", "Dimension"],
+      "path": "attributes.size",
+      "required": true
+    },
+    {
+      "labels": ["brand", "Brand"],
+      "path": "attributes.brand",
+      "required": true,
+      "fallbackPaths": ["attributes.brandLevel", "attributes.brand_name"]
+    },
+    {
+      "labels": ["Season", "season"],
+      "path": "attributes.season"
+    },
+    {
+      "labels": ["Style", "style"],
+      "path": "attributes.style"
+    },
+    {
+      "labels": ["Color/Pattern", "color/pattern", "Color", "color", "Product Color", "product color", "Color Name", "color name"],
+      "path": "attributes.product_color"
+    },
+    {
+      "labels": ["Length (in)", "Length", "Length in", "Length (Inches)"],
+      "path": "attributes.dimensions.length"
+    },
+    {
+      "labels": ["Width (in)", "Width", "Width in", "Width (Inches)"],
+      "path": "attributes.dimensions.width"
+    },
+    {
+      "labels": ["Height (in)", "Height", "Height in", "Height (Inches)"],
+      "path": "attributes.dimensions.height"
+    },
+    {
+      "labels": ["Item weight", "Weight", "Item Weight", "Weight (lb)", "Weight (lbs)"],
+      "path": "attributes.weight"
+    },
+    {
+        "label": ["Gender","Gender Required"],
+        "path": "attributes.gender",
+        "type": "select",
+        "required": true,
+        "optionMap": {
+            "women": ["women", "womens", "woman", "female", "ladies"],
+            "men": ["men", "mens", "man", "male", "gents"],
+            "boy": ["boy", "boys"],
+            "girl": ["girl", "girls"],
+            "baby": ["baby", "babies", "infant", "newborn"],
+            "toddler": ["toddler", "toddlers"]
+        }
+    },
+    {
+        "label": ["Condition","Condition Required"],
+        "path": "attributes.condition",
+        "type": "select",
+        "required": true,
+        "optionMap": {
+            "new with box": ["new with box", "nwb", "brand new with box"],
+            "new without box": ["new", "brand new", "new without box", "nwob", "nwt", "new with tags", "unused"],
+            "pre-owned": ["pre owned", "pre-owned", "preowned", "like new", "excellent", "very good", "mint"],
+            "gently used": ["gently used", "good", "used", "light wear", "minor wear"],
+            "fair": ["fair", "visible wear", "moderate wear"],
+            "poor": ["poor", "heavily worn", "damaged", "flawed"],
+            "excellent": ["excellent", "like new", "mint"],
+            "good": ["good", "gently used", "light wear"]
+        }
+    },
+    {
+    "label": ["Pattern","Pattern Required"],
+    "path": "attributes.pattern",
+    "type": "select",
+    "optionMap": {
+        "solid": ["solid", "plain", "no pattern", "none"],
+        "polka": ["polka", "polka dot", "polkadot", "dot", "dots"],
+        "striped": ["stripe", "striped", "stripes"],
+        "plaid": ["plaid", "tartan", "check", "checked"],
+        "floral": ["floral", "flower", "flowers"],
+        "animal print": ["animal", "animal print", "leopard", "cheetah", "zebra"],
+        "camouflage": ["camo", "camouflage"],
+        "graphic": ["graphic", "printed", "print", "logo print"],
+        "colorblock": ["color block", "colorblock", "color-block"],
+        "geometric": ["geometric", "geo pattern"],
+        "paisley": ["paisley"],
+        "tie dye": ["tie dye", "tie-dye", "tiedye"]
+    }
+    },
+    {
+      "label": "Material",
+      "path": "attributes.materials",
+      "type": "select",
+      "setValue": "setNativeSelectByBestMatchFromArray"
+    },
+    {
+      "label": "Fabric Wash",
+      "path": "attributes.fabricWashDarkLight",
+      "type": "checkbox",
+      "getValue": "fabricWashGetValue"
+    }
+  ]
+}

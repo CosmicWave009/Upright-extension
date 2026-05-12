@@ -1,0 +1,196 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#9aa4c7;
+      --text:#e9ecff;
+      --accent:#7c5cff;
+      --accent2:#2dd4bf;
+      --danger:#ef4444;
+      --border:rgba(255,255,255,0.08);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 500px at 30% -30%, rgba(124,92,255,0.35), transparent 60%),
+                  radial-gradient(900px 400px at 120% 0%, rgba(45,212,191,0.22), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      width: 400px;
+      padding: 14px;
+    }
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .title{
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .badge{
+      font-size:11px;
+      color:var(--muted);
+      padding:4px 8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,0.04);
+      user-select:none;
+    }
+    .card{
+      background: rgba(18,26,51,0.85);
+      border:1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      border-radius:14px;
+      padding:12px;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    input{
+      flex:1;
+      padding:10px 10px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder{ color: rgba(233,236,255,0.45); }
+    button{
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      cursor:pointer;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(124,92,255,0.9), rgba(45,212,191,0.75));
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    button:disabled{
+      opacity:0.6;
+      cursor:not-allowed;
+    }
+    .msg{
+      margin-top:8px;
+      font-size:12px;
+      color:var(--muted);
+      min-height:16px;
+    }
+
+    .attrs{
+      margin-top:12px;
+    }
+    .attrsHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .attrsHeader h4{
+      margin:0;
+      font-size:12px;
+      color: rgba(233,236,255,0.9);
+      letter-spacing:0.2px;
+    }
+    .pill{
+      font-size:11px;
+      color:var(--muted);
+      padding:4px 8px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,0.04);
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      max-height: 320px;
+      overflow:auto;
+      padding-right:2px;
+    }
+    .item{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px;
+      background: rgba(255,255,255,0.03);
+    }
+    .itemTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:6px;
+    }
+    .key{
+      font-size:11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .copyBtn{
+      font-size:11px;
+      padding:6px 8px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,0.18);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .copyBtn:hover{
+      border-color: rgba(124,92,255,0.5);
+    }
+    .val{
+      font-size:12px;
+      line-height:1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: rgba(233,236,255,0.95);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .hint{
+      font-size:11px;
+      color: rgba(154,164,199,0.95);
+      margin-top:8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="title">Upright Autofill</div>
+    <div class="badge" id="statusBadge">Ready</div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <input id="serial" placeholder="Serial Code (UPS...)" />
+      <button id="fillBtn">Autofill</button>
+      <button id="clearBtn" style="background:rgba(0,0,0,0.2)">Clear</button>
+    </div>
+    <div class="msg" id="msg"></div>
+
+    <div class="attrs" id="attrsBlock" style="display:none;">
+      <div class="attrsHeader">
+        <h4>Attributes</h4>
+        <div class="pill" id="attrCount"></div>
+      </div>
+      <div class="list" id="attrList"></div>
+      <div class="hint">Tip: Click “Copy” next to any value to paste into unmapped fields.</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
